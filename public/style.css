@@ -22,7 +22,7 @@ body {
 
 main {
   width: 100%;
-  max-width: 560px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -141,7 +141,7 @@ details[open] .toggle::after { display: none; }
 }
 
 .detail .role-intro {
-  max-width: 460px;
+  max-width: 540px;
   font-size: 15px;
   line-height: 1.8;
   color: var(--ink);
@@ -284,7 +284,7 @@ footer {
 ::selection { background: var(--accent); color: #152215; }
 
 @media (max-width: 480px) {
-  body { padding: 30px 26px 50px; }
+  body { padding: 30px 22px 50px; }
   .language { margin-bottom: 40px; }
   header { margin-bottom: 36px; gap: 16px; }
   h1 { font-size: clamp(23px, 6.4vw, 30px); letter-spacing: -1.2px; }
@@ -301,3 +301,15 @@ footer {
 
 .about-copy .role-intro { margin-bottom: 12px; }
 .about-copy .role-intro:last-child { margin-bottom: 0; }
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .roles > details { interpolate-size: allow-keywords; }
+    .roles > details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 220ms ease, content-visibility 220ms allow-discrete;
+    }
+    .roles > details[open]::details-content { block-size: auto; }
+  }
+}

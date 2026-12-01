@@ -27,8 +27,20 @@ function spin() {
   frame = requestAnimationFrame(rotate);
 }
 portrait.addEventListener('click', spin);
-for (const section of document.querySelectorAll('details')) {
-  section.addEventListener('toggle', spin);
+const sections = [...document.querySelectorAll('.roles > details')];
+const nativeExclusive = 'name' in HTMLDetailsElement.prototype;
+for (const section of sections) {
+  section.querySelector('summary').addEventListener('click', spin);
+  section.addEventListener('toggle', () => {
+    if (section.open && !nativeExclusive) {
+      for (const other of sections) {
+        if (other !== section && other.open) other.open = false;
+      }
+    }
+    if (!section.open) {
+      for (const video of section.querySelectorAll('video')) video.pause();
+    }
+  });
 }
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
