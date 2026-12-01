@@ -270,6 +270,7 @@ footer a:hover { color: var(--link); }
 
 .game-caption h2 { font-size: 14px; line-height: 1.5; font-weight: 500; margin: 0; }
 .game-caption p { font-size: 13px; line-height: 1.5; margin: 0; }
+.game-caption .game-caption-end { text-align: end; }
 .game-record:hover h2 { color: var(--link); }
 
 footer {
@@ -303,12 +304,15 @@ footer {
   .studio-link p { font-size: 13px; }
   .game-caption { display: block; }
   .game-caption p { margin-top: 4px; }
+  .game-caption .game-caption-end { text-align: start; }
   footer { margin-top: 30px; column-gap: 18px; }
   .footer-updated { flex-basis: 100%; }
 }
 
 .about-copy .role-intro { margin-bottom: 12px; }
 .about-copy .role-intro:last-child { margin-bottom: 0; }
+
+.roles > details.is-animating { overflow: hidden; }
 
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
   @media (prefers-reduced-motion: no-preference) {
