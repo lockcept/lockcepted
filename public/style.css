@@ -392,13 +392,19 @@ footer {
   place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
   border: 1px solid #d5dfd4;
   border-radius: 50%;
   background: var(--paper);
   color: var(--link);
 }
 .back-to-top[hidden] { display: none; }
-.back-to-top:hover { background: #edf5ed; border-color: #9bb79c; }
+.back-to-top svg { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover { background: #edf5ed; border-color: #9bb79c; }
+}
 @media (max-width: 840px) {
   body { padding-bottom: 76px; }
 }
