@@ -128,6 +128,11 @@ reducedMotion.addEventListener('change', () => {
 const compactHeader = document.querySelector('.compact-header');
 const pageHeader = document.querySelector('main > header');
 const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  });
+}
 if (compactHeader && pageHeader && 'IntersectionObserver' in window) {
   const headerObserver = new IntersectionObserver(([entry]) => {
     const headerInView = entry.boundingClientRect.bottom > 0;
