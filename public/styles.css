@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+/* Keep the vivid brand color on compact accents; use darker green for text. */
+:root {
+  --brand: #16ef15;
+  --brand-hover: #13d412;
+  --brand-text: #087f08;
+  --brand-ink: #082b08;
+  --brand-soft: #eafbea;
+  --brand-line: #b9efb9;
+}
+:root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; color: #000; background: white; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 6px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 4rem; }
+h1 span, h2 span { color: var(--brand-text); }
+h2 span { font-size: 1.2em; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 4rem 2rem; text-align: center; }
+.button { display: inline-block; padding: .85rem 1.6rem; background: var(--brand); color: var(--brand-ink); border-radius: 2rem; text-decoration: none; font-weight: 600; }
+.button:hover { background: var(--brand-hover); }
+.section { min-height: 100svh; padding: 4rem 2rem; text-align: center; position: relative; }
+.section::before { content: ""; position: absolute; top: 0; left: 10%; width: 80%; height: 2px; background: var(--brand-line); }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: auto; }
+.portrait { display: flex; justify-content: center; overflow: hidden; padding: 2rem; }
+.portrait img { width: min(100%, 400px); }
+.bio { text-align: left; font-size: 1.125rem; line-height: 1.7; word-break: keep-all; }
+.bio a { color: var(--brand-text); }
+.bio p { margin-bottom: 1.5rem; }
+.projects { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.project-card { display: block; padding: 2.5rem 1.5rem; border-radius: .75rem; background: #e5e7eb; box-shadow: 0 10px 20px #00000012; text-decoration: none; }
+.project-card:hover { background: var(--brand-soft); }
+.project-card img { width: 224px; aspect-ratio: 1; object-fit: contain; margin: 0 auto 2.5rem; border-radius: .5rem; }
+h3 { font-size: 1.5rem; line-height: 1.4; }
+.project-card p { font-size: 1.125rem; margin-bottom: 0; }
+.game h3 { color: #374151; }
+.games { max-width: 1200px; margin: auto; }
+.game { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; margin: 4rem 0; }
+.game:nth-child(even) h3 { grid-column: 2; grid-row: 1; }
+.game:nth-child(even) a { grid-column: 1; grid-row: 1; }
+.game img { width: 100%; border-radius: .75rem; box-shadow: 0 15px 30px #0002; }
+footer { padding: 1.5rem 1rem; text-align: center; background: #000; color: #9ca3af; }
+footer p { margin: 2rem 0 0; }
+.social { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; }
+.social a { padding: .5rem; }
+.social svg { display: block; width: 24px; height: 24px; }
+.social a:hover, .back-top:hover { color: var(--brand); }
+footer a:focus-visible { outline-color: var(--brand); }
+::selection { background: var(--brand-soft); color: var(--brand-ink); }
+.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 10; padding: 1rem; background: white; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.reveal.is-pending { opacity: 0; transform: translateY(24px); }
+.reveal { transition: opacity .8s ease, transform .8s ease; }
+@media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .section { padding: 4rem 1.5rem; }
+  .about-layout, .projects, .game { grid-template-columns: 1fr; gap: 2rem; }
+  .game:nth-child(even) h3, .game:nth-child(even) a { grid-column: auto; grid-row: auto; }
+  .bio { font-size: 1rem; }
+  .portrait img { width: 240px; }
+  h2 { margin-bottom: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transition: none; }
+  .reveal.is-pending { opacity: 1; transform: none; }
+  #portrait { transform: none !important; }
+}

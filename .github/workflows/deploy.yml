@@ -1,0 +1,41 @@
+name: Deploy static site
+
+"on":
+  push:
+    branches:
+      - main
+      - deploy-stg
+
+permissions:
+  contents: read
+
+concurrency:
+  group: static-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-northeast-2
+
+      - name: Upload static files and invalidate CloudFront
+        env:
+          DEPLOY_BRANCH: ${{ github.ref_name }}
+        run: |
+          case "$DEPLOY_BRANCH" in
+            main) bash scripts/deploy.sh prod ;;
+            deploy-stg) bash scripts/deploy.sh stg ;;
+            *) echo "Unsupported deployment branch" >&2; exit 1 ;;
+          esac

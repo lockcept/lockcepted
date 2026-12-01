@@ -1,0 +1,39 @@
+const portrait = document.querySelector('.portrait');
+const image = portrait.querySelector('img');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0;
+let angle = 0;
+let from = 0;
+let target = 0;
+let started = 0;
+function rotate(now) {
+  const progress = Math.min((now - started) / 1100, 1);
+  angle = from + (target - from) * (1 - Math.pow(1 - progress, 3));
+  image.style.transform = `rotate(${angle}deg)`;
+  if (progress < 1) frame = requestAnimationFrame(rotate);
+  else {
+    frame = 0;
+    angle = target = 0;
+    image.style.transform = '';
+  }
+}
+function spin() {
+  if (reducedMotion.matches) return;
+  cancelAnimationFrame(frame);
+  from = angle;
+  // Additional clicks add a turn, capped to prevent excessive motion.
+  target = Math.min(target + 360, (Math.floor(angle / 360) + 3) * 360);
+  started = performance.now();
+  frame = requestAnimationFrame(rotate);
+}
+portrait.addEventListener('click', spin);
+for (const section of document.querySelectorAll('details')) {
+  section.addEventListener('toggle', spin);
+}
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) {
+    cancelAnimationFrame(frame);
+    frame = angle = target = 0;
+    image.style.transform = '';
+  }
+});
