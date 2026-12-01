@@ -141,7 +141,7 @@ details[open] .toggle::after { display: none; }
 }
 
 .detail .role-intro {
-  max-width: 540px;
+  max-width: 640px;
   font-size: 15px;
   line-height: 1.8;
   color: var(--ink);
@@ -281,6 +281,13 @@ footer {
   color: var(--muted);
 }
 
+.footer-updated {
+  margin-inline-start: auto;
+  align-self: flex-end;
+  font-size: 12px;
+  text-align: end;
+}
+
 ::selection { background: var(--accent); color: #152215; }
 
 @media (max-width: 480px) {
@@ -297,6 +304,7 @@ footer {
   .game-caption { display: block; }
   .game-caption p { margin-top: 4px; }
   footer { margin-top: 30px; column-gap: 18px; }
+  .footer-updated { flex-basis: 100%; }
 }
 
 .about-copy .role-intro { margin-bottom: 12px; }
