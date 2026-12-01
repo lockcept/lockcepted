@@ -298,3 +298,6 @@ footer {
   .game-caption p { margin-top: 4px; }
   footer { margin-top: 30px; column-gap: 18px; }
 }
+
+.about-copy .role-intro { margin-bottom: 12px; }
+.about-copy .role-intro:last-child { margin-bottom: 0; }
