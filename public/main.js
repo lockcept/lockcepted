@@ -49,3 +49,12 @@ reducedMotion.addEventListener('change', () => {
     image.style.transform = '';
   }
 });
+
+const compactHeader = document.querySelector('.compact-header');
+const pageHeader = document.querySelector('main > header');
+if (compactHeader && pageHeader && 'IntersectionObserver' in window) {
+  const headerObserver = new IntersectionObserver(([entry]) => {
+    compactHeader.hidden = entry.boundingClientRect.bottom > 0;
+  });
+  headerObserver.observe(pageHeader);
+}

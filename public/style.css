@@ -313,3 +313,42 @@ footer {
     .roles > details[open]::details-content { block-size: auto; }
   }
 }
+
+.compact-header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  background: var(--paper);
+  border-bottom: 1px solid #dfe5de;
+}
+.compact-header[hidden] { display: none; }
+.compact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(100% - 56px);
+  max-width: 720px;
+  min-height: 52px;
+  margin: 0 auto;
+}
+.compact-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 18px/1.2 Arial, sans-serif;
+  letter-spacing: -.55px;
+}
+.compact-header .compact-language { margin: 0; align-items: center; }
+.compact-language a { display: inline-flex; align-items: center; min-height: 44px; }
+.roles summary { scroll-margin-top: 62px; }
+@media (max-width: 480px) {
+  .compact-inner { width: calc(100% - 44px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .compact-header:not([hidden]) { animation: compact-in 160ms ease-out; }
+}
+@keyframes compact-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
